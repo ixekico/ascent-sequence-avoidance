@@ -13,18 +13,19 @@ abbrev R := PowerSeries ℚ
 abbrev X : R := PowerSeries.X
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-theorem unit_det {M : Matrix ι ι R}
-    (h : ∀ i j, PowerSeries.constantCoeff ℚ (M i j) = 0) :
+theorem unit_det {A : Type*} [CommRing A] {M : Matrix ι ι (PowerSeries A)}
+    (h : ∀ i j, PowerSeries.constantCoeff A (M i j) = 0) :
     IsUnit (1-M).det := by
   rw [PowerSeries.isUnit_iff_constantCoeff,RingHom.map_det]
-  have hz : (PowerSeries.constantCoeff ℚ).mapMatrix M = 0 := by
+  have hz : (PowerSeries.constantCoeff A).mapMatrix M = 0 := by
     ext i j; exact h i j
-  change IsUnit (((PowerSeries.constantCoeff ℚ).mapMatrix (1-M)).det)
+  change IsUnit (((PowerSeries.constantCoeff A).mapMatrix (1-M)).det)
   rw [map_sub,map_one,hz,sub_zero,Matrix.det_one]
   exact isUnit_one
 
-theorem solve {M : Matrix ι ι R} (hM : ∀ i j, PowerSeries.constantCoeff ℚ (M i j) = 0)
-    {f b : ι → R} (h : f = b + M *ᵥ f) : f = (1-M)⁻¹ *ᵥ b := by
+theorem solve {A : Type*} [CommRing A] {M : Matrix ι ι (PowerSeries A)}
+    (hM : ∀ i j, PowerSeries.constantCoeff A (M i j) = 0)
+    {f b : ι → PowerSeries A} (h : f = b + M *ᵥ f) : f = (1-M)⁻¹ *ᵥ b := by
   have h' : (1-M) *ᵥ f = b := by
     rw [Matrix.sub_mulVec,Matrix.one_mulVec]
     exact sub_eq_iff_eq_add.mpr h

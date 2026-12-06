@@ -17,3 +17,14 @@ import AscentSeries
 #print axioms AscentAvoidance.FirstRank.sum_slice
 #print axioms AscentAvoidance.FirstRank.exact_pole
 #print axioms AscentAvoidance.Growth.log_growth
+#print axioms AscentAvoidance.Records.Cpoly_closed
+#print axioms AscentAvoidance.Records.terminal_closed
+#print axioms AscentAvoidance.Records.move_closed
+#print axioms AscentAvoidance.Records.record_matrix
+#print axioms AscentAvoidance.Records.binary_prefix_series
+#print axioms AscentAvoidance.Records.pair_gf
+#print axioms AscentAvoidance.Records.single_gf
+#print axioms AscentAvoidance.Growth.count_not_recursive
+#print axioms AscentAvoidance.Growth.count_not_dfinite
+#print axioms AscentAvoidance.Growth.ordinary_radius_zero
+#print axioms AscentAvoidance.Growth.exponential_entire

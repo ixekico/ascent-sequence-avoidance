@@ -72,7 +72,7 @@ theorem vectors_nodup (k z : ℕ) : (vectors k z).Nodup := by
 def decorated (w ds : List ℕ) := expand (w.zip ds)
 def gapMark (a b k : ℕ) := if a<b ∨ 0<k then 1 else 0
 
-private theorem add_gap (a b k : ℕ) (tail : List ℕ) :
+theorem add_gap (a b k : ℕ) (tail : List ℕ) :
     asc ((a+1) :: (List.replicate k 0 ++ (b+1)::tail)) =
     gapMark a b k + asc ((b+1)::tail) := by
   have go (k : ℕ) : rises 0 (List.replicate k 0 ++ (b+1)::tail) = 1+rises (b+1) tail := by
@@ -90,7 +90,7 @@ def markedGap (a b : ℕ) : BlockSeries := PowerSeries.mk (fun k => u^gapMark a 
 def ones : BlockSeries := PowerSeries.mk (fun _ => 1)
 def decorations (w : List ℕ) : BlockSeries := PowerSeries.mk (decoratedRow w)
 
-private theorem zeros_asc (a k : ℕ) : asc ((a+1)::List.replicate k 0) = 0 := by
+theorem zeros_asc (a k : ℕ) : asc ((a+1)::List.replicate k 0) = 0 := by
   change rises (a+1) (List.replicate k 0) = 0
   have hz (n l : ℕ) : rises l (List.replicate n 0)=0 := by
     induction n generalizing l with
