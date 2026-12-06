@@ -12,7 +12,9 @@ import AscentSeries
 #print axioms AscentAvoidance.Series.coefficient_agreement
 #print axioms AscentAvoidance.Series.first_error
 #print axioms AscentAvoidance.Blocks.B_step
+#print axioms AscentAvoidance.Blocks.B_base
 #print axioms AscentAvoidance.Blocks.decorated_blocks
+#print axioms AscentAvoidance.Blocks.ones_identity
 #print axioms AscentAvoidance.FirstRank.slice_matrix
 #print axioms AscentAvoidance.FirstRank.sum_slice
 #print axioms AscentAvoidance.FirstRank.exact_pole
@@ -22,8 +24,16 @@ import AscentSeries
 #print axioms AscentAvoidance.Records.move_closed
 #print axioms AscentAvoidance.Records.record_matrix
 #print axioms AscentAvoidance.Records.binary_prefix_series
+#print axioms AscentAvoidance.Records.binary_identity
+#print axioms AscentAvoidance.Records.initial_zeros_identity
 #print axioms AscentAvoidance.Records.pair_gf
 #print axioms AscentAvoidance.Records.single_gf
+#print axioms AscentAvoidance.Records.rational_iff_polynomials
+#print axioms AscentAvoidance.Records.entry_rational
+#print axioms AscentAvoidance.Records.pair_summand_rational
+#print axioms AscentAvoidance.Records.single_summand_rational
+#print axioms AscentAvoidance.Records.pair_support
+#print axioms AscentAvoidance.Records.single_support
 #print axioms AscentAvoidance.Growth.count_not_recursive
 #print axioms AscentAvoidance.Growth.count_not_dfinite
 #print axioms AscentAvoidance.Growth.ordinary_radius_zero

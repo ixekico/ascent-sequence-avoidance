@@ -2,6 +2,6 @@ import AscentSeries.Fraction
 import AscentSeries.ExactPole
 import AscentSeries.LogGrowth
 import AscentSeries.BlockEntries
-import AscentSeries.PairSeries
+import AscentSeries.RationalFormula
 import AscentSeries.DifferentialGap
 import AscentSeries.Radius

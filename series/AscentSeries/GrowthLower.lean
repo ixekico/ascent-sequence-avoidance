@@ -45,10 +45,12 @@ theorem log_factorial_lower (m : ℕ) :
 def center (n : ℕ) := (n:ℝ)*log n - 2*n*log (log n)
 
 set_option maxHeartbeats 800000 in
-/-- The lower half of the logarithmic estimate, with an absolute constant.
-The threshold on log n only simplifies the elementary rounding estimates. -/
-theorem sharp_lower (n : ℕ) (hn : 200 ≤ log (n : ℝ)) :
-    center n - (6+log 18)*n ≤ log (count .both n : ℝ) := by
+/-- Logarithmic growth forced by independently permuted columns. -/
+theorem sharp_lower_of_blocks (seq : ℕ→ℕ)
+    (blocks : ∀ g h m pad r : ℕ, m*h+g*m≤r →
+      m.factorial^(h*g)≤seq (1+pad+2*r+g*(m*h)))
+    (n : ℕ) (hn : 200 ≤ log (n : ℝ)) :
+    center n - (6+log 18)*n ≤ log (seq n : ℝ) := by
   let L := log (n : ℝ)
   let h := ⌈L⌉₊
   let k := (h+4)*h
@@ -112,14 +114,14 @@ theorem sharp_lower (n : ℕ) (hn : 200 ≤ log (n : ℝ)) :
   change L ≤ log 18 + 2*log L + log (m:ℝ) at hlog
   let r := 2*h*m
   have hroom : m*h + h*m ≤ r := by dsimp [r]; nlinarith
-  have hl := block_lower h h m a r hroom
+  have hl := blocks h h m a r hroom
   have hnlen : 1+a+2*r+h*(m*h)=n := by
     rw [← splitN]
     dsimp [k,r]; ring
   rw [hnlen] at hl
   have hfac : 0 < (m.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos m
   have hcnt := Real.log_le_log (show 0 < ((m.factorial : ℝ)^(h*h)) by positivity)
-    (show ((m.factorial : ℝ)^(h*h)) ≤ (count .both n:ℝ) by exact_mod_cast hl)
+    (show ((m.factorial : ℝ)^(h*h)) ≤ (seq n:ℝ) by exact_mod_cast hl)
   rw [log_pow,Nat.cast_mul] at hcnt
   have hfact := mul_le_mul_of_nonneg_left (log_factorial_lower m) (show 0≤(h:ℝ)*h by positivity)
   let D : ℝ := (h:ℝ)*h*m
@@ -141,6 +143,10 @@ theorem sharp_lower (n : ℕ) (hn : 200 ≤ log (n : ℝ)) :
   dsimp [D] at hx hy hloss
   change (n:ℝ)*L - 2*n*log L - (6+log 18)*n ≤ _
   nlinarith only [hcnt,hfact,hx,hy,hloss]
+
+theorem sharp_lower (n : ℕ) (hn : 200 ≤ log (n : ℝ)) :
+    center n - (6+log 18)*n ≤ log (count .both n : ℝ) :=
+  sharp_lower_of_blocks (count .both) block_lower n hn
 
 theorem sharp_lower_all {mode : Mode} (hm : mode = .first ∨ mode = .middle ∨ mode = .both)
     (n : ℕ) (hn : 200 ≤ log (n : ℝ)) :
