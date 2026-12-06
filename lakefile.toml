@@ -1,0 +1,6 @@
+name = "ascent_avoidance"
+version = "0.1.0"
+defaultTargets = ["AscentAvoidance"]
+
+[[lean_lib]]
+name = "AscentAvoidance"

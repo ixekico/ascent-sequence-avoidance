@@ -1,0 +1,433 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1in,top=.86in,bottom=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ascent sequences avoiding 0121, with and without 0120}}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\asc}{\operatorname{asc}}
+\newcommand{\coeff}[1]{\left[#1\right]}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\SSS}{\mathcal S}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE Ascent sequences avoiding \(0121\),\\[2pt] with and without \(0120\)\par}
+\vspace{.7\baselineskip}
+6 December 2026
+\end{center}
+\begin{abstract}
+We enumerate two classes left open by Liu, Kitaev and Zhang. For ascent
+sequences avoiding \(0121\), and for those avoiding both \(0120\) and
+\(0121\), we give ordinary generating functions as coefficientwise sums of
+explicit rational functions. A decomposition at successive maximum letters
+also gives polynomial-time coefficient recurrences. If \(a_n\) counts either
+class, then \(\log a_n=n\log n-2n\log\log n+O(n)\). In particular neither
+counting sequence satisfies a nonzero linear recurrence with polynomial
+coefficients.
+\end{abstract}
+
+\section{Two avoidance classes}
+An \emph{ascent sequence} is a word \(w=w_1\cdots w_n\) on the nonnegative
+integers with \(w_1=0\) and \(w_i\le 1+\asc(w_1\cdots w_{i-1})\) for
+\(i\ge2\). Here \(\asc\) counts strict rises between adjacent letters.
+An occurrence of \(0120\) has the form \(a,b,c,a\) at four increasing
+indices, with \(a<b<c\). For \(0121\) the four letters are \(a,b,c,b\).
+Write \(P_n\) for the number avoiding both patterns and \(S_n\) for the
+number avoiding \(0121\). Include the empty word, so \(P_0=S_0=1\), and
+write \(\PP(x)\) and \(\SSS(x)\) for the respective ordinary generating
+functions. Liu, Kitaev and Zhang~\cite{LKZ} list these two enumerations and
+the single-pattern case \(0120\) as open in their Table~1. We treat the
+two classes involving \(0121\).
+
+For avoidance of patterns of length three, Conway, Conway, Elvey Price and
+Guttmann~\cite{CCEG} obtained superexponential lower bounds by reserving
+an interval of values for a permutation. Our lower bound uses successive
+intervals and limits the descents in each permutation. A matching upper
+bound comes from encoding equality classes and increasing runs.
+
+\begin{lemma}\label{lem:structure}
+A word starting at zero avoids \(0121\) if and only if its positive subword
+has no subsequence \(a,b,a\) with \(a<b\). In a nonbinary ascent sequence
+avoiding both patterns, the first letter \(R\ge2\) separates a binary prefix
+from a suffix on letters at least two. Subject to the ascent bound, that
+suffix may be any word avoiding \(a,b,a\) with \(a<b\), starting at \(R\).
+\end{lemma}
+\begin{proof}
+An occurrence \(a,b,c,b\) gives \(b,c,b\) in the positive subword.
+Conversely the initial zero can precede any positive \(b,c,b\) with \(b<c\).
+The first positive entry of an ascent sequence is \(1\). Thus \(0,1,R\)
+has already appeared on reaching \(R\), and a later \(0\) or \(1\) would
+complete one of the two patterns. For the converse, an occurrence of \(0120\)
+whose repeated letter is positive contains a positive smaller--larger--smaller
+triple. An occurrence whose repeated letter is zero would require two
+strictly increasing positive entries before a later zero. The prescribed
+binary prefix and positive suffix preclude this. The same prefix creates no
+new forbidden positive triple across the cut, since \(1\) never appears in
+the suffix.
+\end{proof}
+
+The proof must keep track of unused small letters. In \(01013\), for example,
+the \(3\) rules out later \(0\)'s and \(1\)'s, but \(2\) is still available.
+A new maximum is a convenient point at which every previously used smaller
+letter becomes unavailable, while every unused smaller letter stays available.
+
+\section{Words between successive records}
+Call a positive letter a \emph{record} if it strictly exceeds every earlier
+positive letter in the suffix under consideration. The first such letter is
+a record. Start a block at each record, ending immediately before the next
+record or at the end of the word. If zeros are allowed, attach each run of
+zeros to the positive letter immediately before it. Initial zeros are
+counted separately.
+
+Let \(B_j(x,u)\) enumerate positive blocks on a fixed ordered alphabet of
+\(j+1\) letters. Every letter occurs, the block starts with its maximum, and
+the block avoids \(a,b,a\) for \(a<b\). The variables \(x\) and \(u\) count
+length and ascents. Reversing the alphabet identifies these blocks with
+generalized Stirling permutations starting at their minimum. We use the
+extremal-letter insertion for those permutations~\cite{HV}, keeping track
+of an unbounded multiplicity at each insertion.
+
+\begin{lemma}\label{lem:block}
+The rational functions \(B_j\) are specified by
+\begin{align}
+ B_0(x,u)&=\frac{x}{1-x}, \nonumber\\
+ B_{j+1}(x,u)&=\frac{x}{1-x}
+ \left((1-u)B_j+ux\,\partial_x B_j+u(1-u)\,\partial_u B_j\right).
+ \label{eq:bare}
+\end{align}
+In particular \(\deg_u B_j\le j\). Let \(y\) mark zero letters, and set
+\(G=(1-y)^{-1}\), \(Z=y/(1-y)\). The generating function for a block with
+arbitrary zero runs after its positive letters is
+\begin{equation}
+ C_j(x,y,u)=\frac{G}{1+Zu}\,
+ B_j\!\left(x(1+Zu),\frac{uG}{1+Zu}\right).
+ \label{eq:decorate}
+\end{equation}
+Here \(u\) counts ascents inside the decorated block.
+\end{lemma}
+\begin{proof}
+All copies of the smallest letter form one consecutive run. Deleting that
+run, or inserting it into a gap after a letter of a smaller block, gives
+inverse operations. In a word of length \(L\) with \(q\) rises there are
+\(q+1\) gaps preserving the rise count, namely the rising gaps and the end.
+The other \(L-1-q\) gaps increase the count by one. Summing the positive
+run lengths gives the factor \(x/(1-x)\) and proves~\eqref{eq:bare}.
+
+In a positive block of length \(L\) with \(q\) rises, each rising gap still
+contributes one ascent after any zero run is inserted. Each of the
+\(L-1-q\) remaining internal gaps contributes one ascent precisely if it
+receives a nonempty zero run. The terminal gap accepts any zero run and
+adds no ascent. Hence the decorated weight is
+\(x^L (uG)^q(1+Zu)^{L-1-q}G\), which gives~\eqref{eq:decorate}.
+\end{proof}
+
+\section{Exact ordinary generating functions}
+Immediately after writing a record \(R\), let \(b\) be the number of
+unused admissible letters below \(R\) in the positive alphabet under
+consideration. For the pair this alphabet starts at \(2\), and for the
+single pattern it starts at \(1\). Let \(h\) be the difference between
+the current ascent bound \(1+\asc\) and \(R\), and set \(s=b+h\).
+Since entering a record is an ascent, \(h\ge1\) and \(0\le b<s\).
+All \(h\) larger letters up to the bound are unused. The record itself
+is counted in the length of the block that starts there.
+
+For \(K\ge1\) index a matrix and a column by
+\(\mathcal I_K=\{(s,b):1\le s\le K,\ 0\le b<s\}\). Their entries are
+\begin{align}
+ d_{s,b}&=\sum_{j=0}^b\binom bj C_j(x,y,1),\nonumber\\
+ M_{(s,b),(t,c)}
+   &=\sum_{\substack{0\le j\le b\\ b-j\le c}}
+        \binom bj\coeff{u^{t-s+j}} C_j(x,y,u),\qquad
+ V^{(K)}(x,y)=(I-M)^{-1}d .
+ \label{eq:matrix}
+\end{align}
+A coefficient with a negative exponent is zero. Every matrix entry is
+rational in \(x,y\) and has zero constant term in \(x\), so the inverse
+exists as a formal series and its entries are rational.
+
+\begin{theorem}\label{thm:exact}
+The two ordinary generating functions are
+\begin{align}
+ \PP(x)&=1+\frac{x}{1-2x}
+ +\sum_{s\ge1}\frac{x^{2s}}{(1-x)^{2s+1}}
+        \sum_{b=0}^{s-1} V^{(s)}_{s,b}(x,0),\label{eq:pair}\\
+ \SSS(x)&=\frac{1}{1-x}
+ +\sum_{k\ge1}x^k\coeff{y^k}
+       \frac{y}{1-y}\, V^{(k)}_{1,0}(x,y).\label{eq:single}
+\end{align}
+Each summand is rational in \(x\), and only finitely many summands
+contribute to any given coefficient. In \eqref{eq:single}, \(x\) marks positive letters
+inside \(V^{(k)}\), and the outside factor \(x^k\) counts the zeros.
+\end{theorem}
+
+\begin{proof}
+In a block starting at \(R\), choose \(j\) of the \(b\) unused smaller
+letters. All of them are already below the bound, so every block counted by
+\(C_j\) is legal. Suppose its internal ascent count is \(p\). If the word
+continues, the next record \(R+d'\) can have any offset
+\(1\le d'\le h+p\). That record makes every used smaller letter unavailable
+for the rest of the word, precisely as required by
+Lemma~\ref{lem:structure}. The number of unused smaller letters at the new
+record is \(c=b-j+d'-1\). Its upper allowance is \(h+p+1-d'\), so its
+state is
+\[
+       (t,c)=(s-j+p,c),\qquad b-j\le c<t.
+\]
+For each such \(c\) there is exactly one offset. The possible trailing zeros
+of the old block add no ascent before the new record is chosen. Entering
+that record then adds one ascent whether or not there were trailing zeros.
+These choices give the transition weights in~\eqref{eq:matrix}, and
+ending the word gives \(d_{s,b}\). Block decomposition is unique. Conversely
+concatenating blocks according to these transitions respects the ascent
+bound and prevents the reuse of any letter across a larger record.
+Thus \(V^{(K)}_{s,b}\) counts the suffixes whose visited states have
+first coordinate at most \(K\).
+
+For \(\PP\), a word consisting only of \(0,1\) contributes to
+\(1+x/(1-2x)\). Otherwise cut before its first \(R\ge2\). A binary prefix
+with \(s\ge1\) ascents consists of \(s\) positive-length runs of zeros
+alternating with \(s\) positive-length runs of ones, followed by an optional
+zero run. Its generating function is \(x^{2s}/(1-x)^{2s+1}\). The first
+record can be any \(R=2,\ldots,s+1\). Just after it the state is
+\((s,R-2)\). In all subsequent blocks \(y=0\) and \(p\le j\) by
+Lemma~\ref{lem:block}, so \(t\le s\) at every transition. This proves
+\eqref{eq:pair}.
+
+For \(\SSS\), all-zero words contribute \(1/(1-x)\). Every other word
+starts with a positive-length zero run followed by the positive record
+\(1\) in state \((1,0)\). If a block contains \(z\) zeros, its decorated
+ascent count \(p\) satisfies \(p\le j+z\). Consequently \(t\le s+z\).
+For a word with \(k\) zeros, at least one is initial, and every state
+therefore has first coordinate at most \(k\). The initial zero run has
+weight \(y/(1-y)\), which proves~\eqref{eq:single}. Taking a fixed
+\(y\)-coefficient of these rational functions yields a rational function
+of \(x\), since their denominators are nonzero at \(y=0\) over
+\(\mathbb Q(x)\).
+\end{proof}
+
+For example \(V^{(1)}_{1,0}(x,0)=x/(1-2x)\). With only one initial
+ascent in the binary prefix, the positive suffix can only repeat its last
+letter or increase it by one. Higher values of \(s\) allow previously
+unused smaller letters to appear.
+
+\section{Growth and differential equations}
+\begin{theorem}\label{thm:growth}
+For \(a_n=P_n\) and for \(a_n=S_n\), with natural logarithms,
+\[
+             \log a_n=n\log n-2n\log\log n+O(n).
+\]
+\end{theorem}
+
+\begin{proof}
+It suffices to bound \(S_n\) above and \(P_n\) below.
+
+\smallskip\noindent\emph{Upper bound.}
+Fix a \(0121\)-avoider of length \(n\) with \(D\) distinct positive letters,
+and put \(v=n-D\). There are at most \(v\) zeros. A previously used positive
+letter becomes permanently forbidden once a larger letter follows it.
+After the initial zero one positive value is available. A rise from a positive letter
+adds one value at the upper bound and forbids the previous letter. A
+nonrise adds no value. Only a rise out of zero can increase the number
+available, and there are at most \(v\) such rises. Hence at most \(v+1\)
+positive values are available at any stage.
+
+The partition of positive positions by equality of letters is noncrossing.
+Indeed, two alternating blocks give a subsequence \(a,b,a,b\) with distinct
+\(a,b\), which contains a smaller--larger--smaller triple. There are at most
+\(4^n\) possible noncrossing partitions after the zero positions are fixed.
+For instance, the first and last entries of each block can be marked with
+two bits per position. Noncrossing ensures that each intermediate entry
+belongs to the most recently opened block that is still open.
+
+Split the entire word into its maximal strictly increasing runs, of lengths
+\(L_1,\ldots,L_t\). Then \(t=n-\asc(w)\le v+1\) because every positive
+value is at most \(1+\asc(w)\). Prescribe the zero positions, the equality
+partition, and the run boundaries, with at most \(2^n4^n2^n\) choices
+in total. If \(d_i\) new positive letters appear in run \(i\), their
+values increase strictly. Given the preceding runs, these values lie in a
+known set of at most \(v+1+L_i\) integers, namely the initially available
+values and at most \(L_i\) successive integers above the current bound.
+All repeat positions are specified by the partition. There are therefore
+at most
+\[
+ \prod_{i=1}^t\binom{v+1+L_i}{d_i}
+ \ \le\ \binom{n+t(v+1)}{D}
+ \ \le\ \binom{n+(v+1)^2}{n-v}
+\]
+labelings. The first inequality counts subsets of a disjoint union.
+
+The logarithm of the last binomial coefficient is \(O(n)\) for
+\(v\le\sqrt n\), and at most \(\frac n2\log n+O(n)\) for \(v\ge n/2\).
+In the remaining range put \(a=v/n\) and \(L=\log n\).
+Using \(\binom{N}{d}\le(eN/d)^d\), its logarithm divided by \(n\) is at most
+\[
+ (1-a)\log(Cna^2)
+ =L-2\log L+\bigl(2\log(aL)-aL\bigr)-2a\log a+O(1)
+\]
+for an absolute \(C\). Both extra terms are bounded above uniformly.
+The choices already counted and the sum over \(v\) contribute \(O(n)\)
+to the logarithm. This proves the upper bound.
+
+\smallskip\noindent\emph{Lower bound.}
+For large \(n\) put \(h=\lceil\log n\rceil\),
+\(b=h\lfloor n/h^2\rfloor\), and \(r=2\lceil n/h\rceil\).
+Take the prefix \((01)^r\). Use the remaining positions for as many
+blocks of length \(b\) as fit, padding at the very beginning with fewer
+than \(b\) additional zeros. Each block permutes the next \(b\)
+consecutive integers, starting with the interval \(\{2,\ldots,b+1\}\).
+Require each consecutive group of \(h\) positions within a block to be
+in increasing order. The positive letters after the binary prefix are all
+distinct, so both patterns are avoided.
+
+To check the ascent bound, suppose \(m\) block letters have already been
+written when a new block starts. All comparisons from the last prefix
+letter through these \(m\) letters are strict. Descents can occur only at
+boundaries of groups of length \(h\), so their number is at most
+\(\lceil n/h\rceil\). The current bound is at least
+\(1+r+m-\lceil n/h\rceil\ge m+b+1\), the largest value of the new
+block. It cannot decrease within the block. Thus all
+\(b!/(h!)^{b/h}\) allowed permutations in every block can be chosen
+independently.
+
+The total number \(m_*\) of block letters is \(n-O(n/\log n)\). Since
+\(b!\ge(b/e)^b\) and \(h!\le h^h\),
+\[
+ \log P_n\ \ge\ m_*\bigl(\log b-\log h-1\bigr)
+ \ \ge\ n\log n-2n\log\log n-O(n).
+ \qedhere
+\]
+\end{proof}
+
+Recall that a formal series is D-finite if it satisfies a nonzero linear
+differential equation with polynomial coefficients. Its coefficients then
+satisfy a fixed-order linear recurrence with polynomial coefficients in
+\(n\), and conversely~\cite{Stanley}.
+
+\begin{corollary}\label{cor:dfinite}
+Both ordinary generating functions have radius zero and neither is
+D-finite. Neither counting sequence is P-recursive.
+\end{corollary}
+\begin{proof}
+Write \(b_n=a_n/n!\). Theorem~\ref{thm:growth} gives
+\(\log(1/b_n)=2n\log\log n+O(n)\), so \(E(z)=\sum b_nz^n\) is entire.
+It cannot obey a bound \(\max_{|z|=R}|E(z)|\le\exp(CR^k)\) for any
+fixed \(C,k>0\) at all large \(R\). Indeed Cauchy's estimate with
+\(R=n^{1/k}\) would give \(\log(1/b_n)\ge (n/k)\log n-Cn\).
+
+Every entire D-finite function obeys such a bound. Outside a disk
+containing all zeros of the leading coefficient of its differential
+equation, its derivatives up to one below the order form a vector
+\(Y\) satisfying \(Y'=A(z)Y\), with rational entries of \(A\) bounded
+by \(C_1|z|^d\) for some \(d\ge0\). Integrating the norm inequality
+along rays from the boundary circle gives
+\(\|Y(z)\|\le C_2\exp(C_3|z|^{d+1})\), uniformly in the angle.
+Thus \(E\) is not D-finite. A polynomial-coefficient recurrence for
+\(a_n\) would give one for \(b_n\) on substituting \(a_{n+j}=(n+j)!\,b_{n+j}\)
+and dividing by \(n!\). The coefficient characterization of D-finiteness
+\cite{Stanley} now gives the result. Finally \(a_n^{1/n}\to\infty\)
+by Theorem~\ref{thm:growth}.
+\end{proof}
+
+\section{Coefficient computation}
+The companion file \texttt{verify\_ascent.py} evaluates the formulas using
+integer arithmetic. Here are the details for extracting coefficients without
+symbolic matrix inversion. Write \(b_{j,L,q}=[x^Lu^q]B_j\).
+The base is \(b_{0,L,0}=1\) for \(L\ge1\). Entries with \(L\le j\),
+\(q<0\), or \(q>j\) vanish. For \(j\ge1\),
+\[
+ b_{j,L,q}=b_{j,L-1,q}+(q+1)b_{j-1,L-1,q}
+                    +(L-1-q)b_{j-1,L-1,q-1}.
+\]
+This is the gap insertion of Lemma~\ref{lem:block} with the minimum run
+having length one, or having an extra copy. Let \(W_{j,k,p}\) count blocks
+of total length \(k\) and \(p\) internal ascents. Use \(W_{j,k,p}=b_{j,k,p}\)
+for the pair. For the single pattern use
+\[
+ W_{j,k,p}=
+ \sum_{L=1}^{k}\ \sum_{q=0}^{\min(j,p,L-1)}
+ b_{j,L,q}\binom{L-1-q}{p-q}\binom{k-L+q}{p}.
+\]
+The first binomial chooses the nonrising gaps that receive zeros. After
+placing one zero in each, the remaining zeros go into those gaps, the
+rising gaps, or the terminal gap. Out-of-range binomial coefficients are
+zero.
+
+Let \(H_m(s,b)\) count continuations of total length \(m\) beginning at
+the indicated record, including that record. Set \(H_0(s,b)=0\).
+For \(m\ge1\), the first-block decomposition gives
+\[
+\begin{split}
+ H_m(s,b)={}&
+ \sum_{j=0}^{\min(b,m-1)}\binom bj
+ \sum_{k=j+1}^{m}\sum_{p=0}^{k-1} W_{j,k,p}\\[-2pt]
+ &{}\times\left(\mathbf{1}_{k=m}
+       +\sum_{c=b-j}^{s-j+p-1}H_{m-k}(s-j+p,c)\right).
+\end{split}
+\]
+Distinguish the two choices of weights with superscripts \(0\) and \(1\)
+on \(H\), respectively. For \(n\ge1\),
+\begin{align*}
+ P_n&=2^{n-1}+\sum_{\ell=2}^{n-1}
+ \sum_{s=1}^{\lfloor\ell/2\rfloor}\binom{\ell}{2s}
+ \sum_{b=0}^{s-1} H^0_{n-\ell}(s,b),\\
+ S_n&=1+\sum_{m=1}^{n-1}H^1_m(1,0).
+\end{align*}
+The binomial coefficient counts binary prefixes of length \(\ell\) with \(s\)
+ascents. Each call to a shorter suffix consumes \(k\ge1\) letters and
+increases \(s\) by at most \(k-1\). Thus all indices needed through length
+\(n\) are \(O(n)\). With memoization the displayed fixed number of nested
+sums takes polynomially many arithmetic operations. Each count has
+\(O(n\log n)\) bits, since there are \(O(n)\) letter choices per position
+in each of the contributing words.
+
+\begin{center}
+\begin{tabular}{r@{\qquad}r@{\qquad}r}
+\toprule
+\(n\) & \(P_n\), avoiding both & \(S_n\), avoiding \(0121\)\\
+\midrule
+10 & \(5\,945\) & \(21\,947\)\\
+11 & \(18\,470\) & \(88\,211\)\\
+12 & \(59\,306\) & \(368\,970\)\\
+13 & \(196\,547\) & \(1\,601\,398\)\\
+16 & \(8\,519\,890\) & \(159\,558\,949\)\\
+20 & \(1\,852\,291\,651\) & \(109\,526\,724\,094\)\\
+24 & \(568\,472\,823\,639\) & \(109\,917\,318\,581\,495\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both columns agree with all eleven positive-length entries
+in~\cite[Table~1]{LKZ}. Independently, enumerating prefixes directly and
+checking all earlier strictly increasing triples against each proposed last
+letter gives the same counts through \(n=13\). A third calculation agrees
+through \(n=24\). It extends one letter at a time, marking which available
+positive values have occurred, in increasing order. Choosing a value
+discards all marked smaller values, and a rise adds one unused value at the
+top. A flag records a trailing zero. For the pair, a second flag forbids
+zeros once the first value above one is chosen.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CCEG} A. R. Conway, M. Conway, A. Elvey Price and A. J. Guttmann.
+Pattern-avoiding ascent sequences of length 3.
+\emph{Electronic Journal of Combinatorics} 29(4) (2022), P4.25.
+\href{https://doi.org/10.37236/11266}{doi:10.37236/11266}.
+\bibitem{HV} J. Haglund and M. Visontai.
+Stable multivariate Eulerian polynomials and generalized Stirling permutations.
+\emph{European Journal of Combinatorics} 33 (2012), 477--487.
+\href{https://doi.org/10.1016/j.ejc.2011.10.007}{doi:10.1016/j.ejc.2011.10.007}.
+\bibitem{LKZ} Q. Liu, S. Kitaev and P. B. Zhang.
+Simultaneous avoidance of length-4 patterns in ascent sequences.
+\emph{Discrete Mathematics \& Theoretical Computer Science} 28(3) (2026),
+article 18.
+\href{https://doi.org/10.46298/dmtcs.17977}{doi:10.46298/dmtcs.17977}.
+\bibitem{Stanley} R. P. Stanley.
+Differentiably finite power series.
+\emph{European Journal of Combinatorics} 1 (1980), 175--188.
+\href{https://doi.org/10.1016/S0195-6698(80)80051-5}{doi:10.1016/S0195-6698(80)80051-5}.
+\end{thebibliography}
+\end{document}

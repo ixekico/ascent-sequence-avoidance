@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1in,top=.86in,bottom=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ascent sequences avoiding 0120}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\asc}{\operatorname{asc}}
+\newcommand{\uu}{\mathrm U}
+\newcommand{\cc}{\mathrm C}
+\newcommand{\hh}{\mathrm H}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE Ascent sequences avoiding \(0120\)\par}
+\vspace{.7\baselineskip}
+6 December 2026
+\end{center}
+\begin{abstract}
+We enumerate the ascent sequences avoiding \(0120\), a case left open by
+Liu, Kitaev and Zhang. For each fixed number \(d\) of adjacent nonrises,
+the ordinary generating function is \(P_d(x)/(1-x)^{T_d}\), where
+\(T_d=\binom{d+2}{2}\), \(P_d\) is an effectively specified integer
+polynomial, and \(P_d(1)=1\). Thus the counts by length are eventually
+polynomial with explicit degree and leading coefficient. We give a
+finite-matrix formula for every \(P_d\). For the total count \(a_n\) we
+prove \(\log a_n=n\log n-2n\log\log n+O(n)\), which implies that the
+ordinary generating function is not D-finite.
+\end{abstract}
+
+\section{Available letters}
+An ascent sequence is a word \(w_1\cdots w_n\) of nonnegative integers,
+with \(w_1=0\) and \(w_i\le 1+\asc(w_1\cdots w_{i-1})\) for \(i\ge2\).
+Here \(\asc\) counts strict rises between adjacent letters. The pattern
+\(0120\) is an occurrence of \(a,b,c,a\) at four increasing positions
+with \(a<b<c\). We impose only this restriction. In particular \(0121\)
+is legal. Liu, Kitaev and Zhang~\cite{LKZ} list this single-pattern
+enumeration among the open cases of their Table~1.
+
+Write \(a_{n,d}\) for the number of nonempty avoiders of length \(n\)
+with \(d\) adjacent nonrises. A nonrise is a pair \(w_i\ge w_{i+1}\), so
+there are \(d+1\) maximal strictly increasing runs. Set \(a_0=1\),
+\(a_n=\sum_d a_{n,d}\) for \(n\ge1\), and
+\(F_d(x)=\sum_{n\ge1}a_{n,d}x^n\).
+
+In a valid prefix, between the first and last appearances of a letter \(a\)
+the subword of letters greater than \(a\) must be weakly decreasing. In
+particular a used \(a\) can be appended now exactly when the greater letters
+after its \emph{first} appearance, all the way to the current end, are
+weakly decreasing. Once two of them form a rise, \(a\) is permanently
+unavailable. For each available used letter retain the smallest greater
+letter seen after its first appearance, called its \emph{witness}. Mark
+it \(\cc\) if there has been no greater letter. For example, after \(012\)
+the value \(0\) is unavailable and the witness of \(1\) is \(2\).
+
+\begin{lemma}\label{lem:rank}
+The relative order of the available letters, their unused marks or
+witnesses, and the rank of the last letter determine the number of
+continuations of every length.
+\end{lemma}
+\begin{proof}
+List in increasing order all available letters from \(0\) to the current
+bound \(B=1+\asc\), marking unused ones \(\uu\). Every finite witness
+\(t\) of an available \(a\) belongs to the list. Indeed \(t\) was legal
+when written and no subsequent value can exceed \(t\) while \(a\) remains
+available. Store witnesses as ranks in the list. The initial state for
+the prefix \(0\) is \((\cc,\uu)\) with the first entry last.
+
+Choose a listed value \(z\). Delete each entry with finite witness less
+than \(z\), since appending \(z\) supplies the second greater value of a
+strict rise. For every surviving used \(a<z\), set its witness to \(z\).
+If \(z\) was unused, mark it \(\cc\). Retain the other marks and relabel
+the witness ranks in the shorter list. If \(z\) exceeds the old last
+letter, append one unused entry at the top, reflecting the increase
+in \(B\). Mark \(z\) as last. These operations depend only on ranks.
+Every permitted next value is represented once, and induction from
+the prefix \(0\) gives the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:budget}
+After a prefix of length \(m\) with \(e\) nonrises, the list contains at
+most \(e+1\) unused letters and \(2(e+1)\) available used letters.
+\end{lemma}
+\begin{proof}
+Write \(D\) for the number of distinct values in the prefix, including
+zero. In a strictly increasing run, a letter followed by at least two
+more letters of that run is permanently unavailable thereafter. Each
+occurrence that repeats later in the prefix must therefore be one of the
+last two entries of one of the first \(e\) runs. There are \(m-D\) such
+occurrences, so \(m-D\le2e\). The bound is \(B=m-e\), leaving
+\(B+1-D\le e+1\) unused letters. Each still available used letter has its
+last occurrence among the last two positions of some run. There are
+\(e+1\) runs.
+\end{proof}
+
+\section{An exact generating function}
+For each \(d\ge0\) construct a finite directed graph starting from the
+initial state of Lemma~\ref{lem:rank}. Apply its rank rule repeatedly,
+discarding a transition if its target has more than \(3(d+1)\) entries.
+Keep each new state only once. The entries are marks or ranks in a bounded
+list, so this construction terminates. Let \(A_d\) count rise transitions
+and \(B_d\) count nonrise transitions between each ordered pair of states,
+including multiplicities. Let \(u\) denote the coordinate column of the
+initial state and \(\mathbf1\) the all-ones column.
+
+\begin{theorem}\label{thm:matrix}
+With \(R_d=(I-xA_d)^{-1}\), the ordinary generating function is
+\[
+ \sum_{n\ge0}a_nx^n=1+\sum_{d\ge0} F_d(x),\qquad
+ F_d(x)=x\,u^{\mathrm T} R_d\bigl(x B_d R_d\bigr)^d\mathbf1 .
+\]
+Only \(d<n\) contributes to the coefficient of \(x^n\) for \(n\ge1\).
+\end{theorem}
+\begin{proof}
+A word with \(d\) nonrises starts at \(0\), then follows \(d+1\) strings
+of rise transitions separated by single nonrise transitions. A string
+of rises may have length zero. Lemma~\ref{lem:budget} ensures that no
+prefix of such a word exceeds the graph's cutoff. The geometric matrix
+series for each rise string gives the formula.
+\end{proof}
+
+For direct computation of the total through length \(n\), a single pass
+of the rank rule suffices. Its state count is singly exponential. To see
+this, let \(a\) have witness \(t\), and suppose a used, available \(b\)
+satisfies \(a<b<t\). Every occurrence of \(b\) predates the first \(a\).
+The subsequent \(t\) witnesses \(b\) as well. Any smaller witness for \(b\)
+would have to occur before \(t\), since it lies strictly between \(a\) and
+\(t\). Together with \(t\) it would make \(b\) unavailable. Thus \(b\)
+has the same witness \(t\). Each list entry can now be specified by one
+of four symbols. It is unused, is used without a witness, points to the
+next used entry, or inherits that next used entry's witness. Reading from
+right to left recovers every target. Marking the last letter and using
+\(B\le n\) gives \(O(n4^{n+1})\) possible states through length \(n\).
+Their transitions take polynomial time per state.
+
+\section{The pole for a fixed number of nonrises}
+\begin{theorem}\label{thm:pole}
+Set \(T_d=\binom{d+2}{2}\). There is a polynomial \(P_d\in\mathbb Z[x]\)
+such that
+\[
+             F_d(x)=\frac{P_d(x)}{(1-x)^{T_d}},
+             \qquad P_d(1)=1 .
+\]
+For fixed \(d\), \(a_{n,d}\) eventually agrees with a polynomial in \(n\)
+of degree \(T_d-1\) and leading coefficient \(1/(T_d-1)!\).
+\end{theorem}
+\begin{proof}
+First consider an infinite succession of strict rises starting from any
+realizable state. Eventually every letter is a new maximum. When the last
+letter is a maximum \(M\), all values above it up to \(B\) are unused.
+Writing \(M+g\) changes \(h=B-M\) to \(h+1-g\), where \(1\le g\le h\).
+Consequently all steps are eventually unit increments. After two consecutive
+new maxima differing by one, the only available used letters are these two
+maxima. Every earlier, smaller used value has seen both. The list is then
+of the form
+\[
+                 L(b,h)=\uu^b\,\hh\,\cc\,\uu^h ,
+\]
+where \(\hh\) points to \(\cc\), the last entry used is \(\cc\), and
+\(h\ge1\). A unit increment preserves this state.
+
+Conversely the \(\cc\) at the indicated position of any such state is
+the historical maximum. A larger historical maximum would itself still
+be available. Among rise transitions out of \(L(b,h)\), only the unit
+increment can preserve the state. Now repeat any directed rise cycle
+indefinitely. The preceding argument forces it eventually to consist
+entirely of that same unit-increment loop. By periodicity this describes
+the entire cycle. Hence deleting the rise self-loops leaves an acyclic
+rise graph. All states used here are reachable from an actual prefix.
+
+In a path with exactly \(d\) nonrises, erase all rise self-loops. There
+are finitely many remaining paths, by the acyclicity just proved in each
+of the \(d+1\) runs. If one has length \(\ell\), counting the initial
+letter, and visits loop states \(s\) times, its contribution after
+reinserting arbitrary loops is \(x^\ell/(1-x)^s\). Visits are counted
+with multiplicity across the nonrises.
+
+Number the runs from \(j=0\) to \(j=d\). At a loop state in run \(j\),
+\(1\le h\le j+1\) by Lemma~\ref{lem:budget}. Upon leaving that state
+by a rise other than its loop, the gap \(g\) is at least two, so \(h\)
+drops. It cannot increase during the rest of the same run since all
+subsequent rises set new maxima. Thus the reduced path visits at most
+\(j+1\) loop states in run \(j\), and at most \(T_d\) in total.
+
+We show that exactly one reduced path attains this bound. The first run
+must reach \(L(0,1)\) by writing \(01\), and it ends there after loops
+are erased. In a run attaining its bound, the successive values of \(h\)
+at visits are necessarily \(j+1,j,\ldots,1\). From \(L(b,h)\) with
+\(h>1\), the unique reduced passage to a loop state with upper allowance
+\(h-1\) writes \(M+2\) followed by \(M+3\). The first step skips the
+unused \(M+1\), leaving it between the two used entries. The second
+brings it below both used entries and gives \(L(b+1,h-1)\). Any larger
+gap on either step would miss the required allowance.
+
+It remains to join successive runs. Inductively the preceding run ends
+at \(L(j-1,1)\). Write its two used entries as \(p<M\), and its \(j-1\)
+lower unused entries as \(z_1<\cdots<z_{j-1}<p\). For the next run
+write, in this order,
+\[
+                   z_1,\ldots,z_{j-1},p,M .
+\]
+The first comparison is a nonrise and the remaining \(j\) are rises.
+Choosing a smaller value cannot delete an available larger one, so the
+entire list is legal. On reaching \(M\) the state is \(L(0,j+1)\).
+This also applies at \(j=1\), where the list consists of \(p,M\).
+
+To see uniqueness, reaching a loop state with \(h=j+1\) uses the entire
+unused-letter allowance of run \(j\), so it leaves no unused value below
+the last letter. That letter must be at least \(M\), since \(M\) remains
+available while only smaller letters are written. Thus every previously
+unused \(z_i\) must be taken in order. For \(j\ge2\) the first nonrise
+therefore consumes \(z_1\). Starting with \(j\) unused entries, this
+uses one, while the target requires \(j+1\). During a rise the unused
+count increases only if the chosen entry was already used. The only such
+entries accessible on the increasing run are \(p\) and \(M\), so both
+must be taken. At \(j=1\), choosing \(M\) on the nonrise would leave no
+used higher value for a rise, so one must choose \(p\) and then \(M\).
+This proves the asserted uniqueness. At the terminal \(h=1\) there is
+no outgoing rise other than the erased loop.
+
+Multiplication of the finite path sum by \((1-x)^{T_d}\) gives an integer
+polynomial. At \(x=1\) only the unique maximizing path contributes, with
+weight one. Extracting coefficients proves the final assertion.
+\end{proof}
+
+The first examples are
+\[
+ F_0(x)=\frac{x}{1-x},\qquad
+ F_1(x)=\frac{x^2}{(1-x)^3},\qquad
+ F_2(x)=\frac{x^3-x^5+x^6}{(1-x)^6}.
+\]
+For instance, for \(n\ge1\) the exact number with two nonrises is
+\(\binom{n+2}{5}-\binom{n-1}{4}\), with out-of-range binomials equal to
+zero. These fractions may be evaluated from Theorem~\ref{thm:matrix}
+without matrix inversion. Let \(H(s,e)\) count suffixes appended from
+state \(s\) with \(e\) remaining nonrises. Put \(H(s,-1)=0\), and let
+\(\lambda_s\) be 1 at a rise self-loop and 0 elsewhere. Then
+\[
+ H(s,e)=\frac{\mathbf1_{e=0}
+    +x\sum_{s\,\xrightarrow{\,>\,}\,t,\ t\ne s}H(t,e)
+    +x\sum_{s\,\xrightarrow{\,\le\,}\,t}H(t,e-1)}
+    {1-\lambda_s x}.
+\]
+Here \(>\) means the new letter exceeds the last, and \(\le\) is a nonrise.
+The sums count choices with multiplicity. Acyclicity makes this a finite
+calculation from \(s=s_0,e=d\), and \(F_d=xH(s_0,d)\).
+
+\section{Growth of the total count}
+We first bound the number of possible equality patterns. The argument
+applies to words on any ordered alphabet.
+
+\begin{lemma}\label{lem:shape}
+The number of partitions of \(\{1,\ldots,n\}\) that occur as the
+equal-letter classes of a \(0120\)-avoiding word is at most \(C^n\) for
+an absolute constant \(C\).
+\end{lemma}
+\begin{proof}
+Consider two consecutive lists of the same \(k\) distinct symbols, each
+used once in each list. If their concatenation avoids \(0120\), the order
+of the first list must avoid \(123\), since any increasing triple can be
+completed in the second list. The order of the second list must avoid
+\(231\), since its smallest member in such a triple has an earlier copy
+in the first list. By Marcus and Tardos~\cite{MT}, the possible pairs of
+orders number at most \(C_0^k\). Choose \(k\) with \(k!>C_0^k\). There
+exists a permutation \(\pi\) for which no choice of distinct labels makes
+\[
+                  b_1,\ldots,b_k,\ b_{\pi(1)},\ldots,b_{\pi(k)}
+\]
+avoid \(0120\). Indeed each pair of relative orders determines just one
+permutation rearranging the first list into the second.
+
+Draw an arc between consecutive occurrences of each label. The set of
+left endpoints, the set of right endpoints, and the permutation \(\eta\)
+of right-endpoint ranks in left-endpoint order determine the partition.
+We claim that \(\eta\) avoids the fixed permutation
+\[
+       \bigl(1+\pi^{-1}(1),\ldots,1+\pi^{-1}(k),1\bigr).
+\]
+In an occurrence, the last selected left endpoint belongs to the arc
+with the earliest selected right endpoint. All selected arcs hence
+straddle a common cut. Arcs of one label join consecutive occurrences
+and cannot both straddle that cut, so these labels are distinct. Remove
+the last selected arc. The first \(k\) left endpoints followed by the
+corresponding right endpoints in word order would give the forbidden
+two-list configuration above. This proves the claim. There are at most
+\(4^n\) choices of endpoint sets, and Marcus--Tardos bounds the number
+of choices of \(\eta\) by an exponential in \(n\).
+\end{proof}
+
+\begin{theorem}\label{thm:growth}
+With natural logarithms,
+\[
+                  \log a_n=n\log n-2n\log\log n+O(n).
+\]
+The ordinary generating function \(\sum_{n\ge0}a_nx^n\) is not D-finite.
+\end{theorem}
+\begin{proof}
+\emph{Upper bound.}
+Let \(D\) be the number of distinct letters and \(v=n-D\). The maximum
+value of an ascent sequence is at most its total number of ascents.
+Indeed an increase of the maximum is itself an ascent, and the new
+maximum is then at most the new ascent count. Hence
+\(D\le1+\asc(w)\). If \(t\) is the number of strictly increasing runs,
+\(t=n-\asc(w)\le v+1\). The same argument applies to every prefix,
+whose number of repeats beyond first occurrences is at most \(v\).
+By Lemma~\ref{lem:budget} the available list always has at most \(3(v+1)\)
+entries.
+
+Prescribe the partition into equal-letter classes and the run boundaries.
+Lemma~\ref{lem:shape} bounds their joint cost by an exponential factor.
+In run \(i\) of length \(L_i\), suppose \(d_i\) letters occur for the
+first time. Their values rise strictly. Given all preceding runs, they
+must come from the current list together with at most \(L_i\) successive
+new upper values. For the first run the possible labels are contained
+in \(\{0,\ldots,L_1\}\). All repeat values are specified by the partition.
+There are at most
+\[
+  \prod_i\binom{3(v+1)+L_i}{d_i}
+  \ \le\ \binom{n+3t(v+1)}{D}
+  \ \le\ \binom{n+3(v+1)^2}{n-v}
+\]
+ways of assigning values. The first inequality counts selections from
+disjoint sets. Summation over \(v\) adds at most another factor \(n+1\).
+
+For \(v\le\sqrt n\) the logarithm of the last binomial is \(O(n)\).
+For \(v\ge n/2\) it is at most \((n/2)\log n+O(n)\), since the top is
+\(O(n^2)\) and the bottom at most \(n/2\). Otherwise put \(z=v/n\) and
+\(L=\log n\). By \(\binom Nk\le(eN/k)^k\), its logarithm divided by \(n\)
+is at most
+\[
+ (1-z)\log(C_1nz^2)
+ =L-2\log L+\bigl(2\log(zL)-zL\bigr)-2z\log z+O(1).
+\]
+The two extra terms are uniformly bounded above, as required.
+
+\smallskip\noindent\emph{Lower bound.}
+Permutation blocks have also been used to obtain lower bounds for other
+ascent-sequence classes~\cite{CCEG}. Here take \(h=\lceil\log n\rceil\),
+\(b=h\lfloor n/h^2\rfloor\), and \(r=2\lceil n/h\rceil\) for large \(n\).
+Start with \((01)^r\), then fit as many blocks of length \(b\) as
+possible, padding the beginning with fewer than \(b\) zeros. Each block
+permutes the next interval of \(b\) integers, beginning with
+\(\{2,\ldots,b+1\}\), and is increasing on each successive group of
+\(h\) positions. The binary prefix uses only two values, and every
+subsequent letter is new. Thus no \(0120\) occurs.
+
+After \(m\) block letters at a block boundary, at most \(\lceil n/h\rceil\)
+of the comparisons since the end of the binary prefix were descents.
+All were strict. The upper bound for the next letter is therefore at
+least \(1+r+m-\lceil n/h\rceil\ge m+b+1\), enough for the entire next
+block. Each block gives \(b!/(h!)^{b/h}\) independent choices. The
+total block length is \(m_*=n-O(n/\log n)\), so
+\[
+   \log a_n\ge m_*(\log b-\log h-1)
+          \ge n\log n-2n\log\log n-O(n).
+\]
+
+\smallskip\noindent\emph{Non-D-finiteness.}
+Put \(c_n=a_n/n!\). The bounds give
+\(\log(1/c_n)=2n\log\log n+O(n)\), so \(E(z)=\sum c_nz^n\) is entire.
+An entire solution of a nonzero linear differential equation with
+polynomial coefficients satisfies \(\max_{|z|=R}|E(z)|\le \exp(CR^k)\)
+for some \(C,k>0\) and large \(R\). To see this, take a disk containing
+all zeros of the leading coefficient. Outside it the derivative vector
+of the solution satisfies a first-order system with rational entries
+of at most polynomial growth. Integrating the norm bound along each ray
+from the boundary circle gives the estimate. Cauchy's coefficient bound
+at \(R=n^{1/k}\) would then give
+\(\log(1/c_n)\ge(n/k)\log n-Cn\), a contradiction.
+Finally a polynomial-coefficient recurrence for \(a_n\) would yield one
+for \(c_n\) on substitution and division by \(n!\). The equivalence with
+D-finiteness~\cite{Stanley} proves the assertion.
+\end{proof}
+
+\newpage
+\section{Numerical checks}
+\begin{center}
+\begin{tabular}{r@{\qquad}r@{\qquad\qquad}r@{\qquad}r}
+\toprule
+\(n\)&\(a_n\)&\(n\)&\(a_n\)\\
+\midrule
+10 & \(22\,178\) & 16 & \(188\,996\,418\)\\
+11 & \(90\,259\) & 18 & \(5\,139\,020\,066\)\\
+12 & \(384\,600\) & 20 & \(156\,948\,807\,094\)\\
+13 & \(1\,710\,526\) & 22 & \(5\,325\,808\,441\,601\)\\
+14 & \(7\,916\,298\) & 24 & \(199\,058\,526\,948\,375\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The companion program \texttt{verify\_0120.py} uses integer arithmetic.
+The rank rule reproduces all eleven positive-length counts
+in~\cite[Table~1]{LKZ}. A separate enumeration checks every earlier
+strictly increasing triple against each proposed last letter through
+length 13. For \(0\le d\le6\) the symbolic computation as Laurent
+polynomials in \(1-x\) gives the stated pole order and \(P_d(1)=1\). Its
+coefficients through length 13 agree with the four-index enumeration.
+
+A third count runs from right to left and independently reproduces all
+totals through length 16. It guesses the final ascent count and stores
+the number \(r\) of ascents still to be supplied up to the current first
+letter \(v\). When prepending \(z\), the new budget is
+\(r'=r-\mathbf1_{z<v}\), and we require \(0\le z\le r'\). The test uses
+the equivalent ascent-sequence condition \(w_i\le\asc(w_1\cdots w_i)\)
+at every position. For each \(a\) present in the suffix, store the
+largest \(c>a\) preceding a copy of \(a\), if there is one. Prepending
+\(z\) with \(a<z<c\) now prohibits \(a\) anywhere further to the left.
+A completed word has budget zero and first letter zero. To reproduce the
+table and all three checks, run \verb|python verify_0120.py --slices 6|.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CCEG} A. R. Conway, M. Conway, A. Elvey Price and A. J. Guttmann.
+Pattern-avoiding ascent sequences of length 3.
+\emph{Electronic Journal of Combinatorics} 29(4) (2022), P4.25.
+\href{https://doi.org/10.37236/11266}{doi:10.37236/11266}.
+\bibitem{LKZ} Q. Liu, S. Kitaev and P. B. Zhang.
+Simultaneous avoidance of length-4 patterns in ascent sequences.
+\emph{Discrete Mathematics \& Theoretical Computer Science} 28(3) (2026),
+article 18. \href{https://doi.org/10.46298/dmtcs.17977}{doi:10.46298/dmtcs.17977}.
+\bibitem{MT} A. Marcus and G. Tardos.
+Excluded permutation matrices and the Stanley--Wilf conjecture.
+\emph{Journal of Combinatorial Theory, Series A} 107 (2004), 153--160.
+\href{https://doi.org/10.1016/j.jcta.2004.04.002}{doi:10.1016/j.jcta.2004.04.002}.
+\bibitem{Stanley} R. P. Stanley. Differentiably finite power series.
+\emph{European Journal of Combinatorics} 1 (1980), 175--188.
+\href{https://doi.org/10.1016/S0195-6698(80)80051-5}{doi:10.1016/S0195-6698(80)80051-5}.
+\end{thebibliography}
+\end{document}
