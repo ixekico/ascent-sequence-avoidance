@@ -46,7 +46,13 @@ theorem Represents.advance {mode : Mode} {w : List Nat} {s : Monitor}
   · intro a b
     simp only [Monitor.advance, List.mem_append, List.mem_map, List.mem_filter,
       decide_eq_true_eq, Prod.mk.injEq, hs.seen, hs.pairs, pair_snoc]
-    grind
+    constructor
+    · rintro (⟨hab,old⟩ | ⟨_,⟨hm,hab⟩,rfl,rfl⟩)
+      · exact ⟨hab,.inl old⟩
+      · exact ⟨hab,.inr ⟨rfl,hm⟩⟩
+    · rintro ⟨hab,old | ⟨rfl,hm⟩⟩
+      · exact .inl ⟨hab,old⟩
+      · exact .inr ⟨a,⟨hm,hab⟩,rfl,rfl⟩
   · intro z
     simp only [Monitor.advance, List.mem_append, List.mem_flatMap, List.mem_filter,
       decide_eq_true_eq, hs.blocked, pending_snoc]
@@ -81,6 +87,17 @@ def insertMin (x : Nat) : Option Nat → Option Nat
 
 def minimum? (xs : List Nat) : Option Nat := xs.foldr insertMin none
 
+private theorem exists_lt_cons (x z : Nat) (xs : List Nat) :
+    (∃ b ∈ x :: xs, b < z) ↔ x < z ∨ ∃ b ∈ xs, b < z := by
+  constructor
+  · rintro ⟨b,hb,hl⟩
+    rcases List.mem_cons.mp hb with rfl | hm
+    · exact .inl hl
+    · exact .inr ⟨b,hm,hl⟩
+  · rintro (h | ⟨b,hb,hl⟩)
+    · exact ⟨x,by simp,h⟩
+    · exact ⟨b,List.mem_cons_of_mem _ hb,hl⟩
+
 theorem minimum_lt {xs : List Nat} {z : Nat} :
     (∃ t, minimum? xs = some t ∧ t < z) ↔ ∃ b ∈ xs, b < z := by
   induction xs with
@@ -88,12 +105,13 @@ theorem minimum_lt {xs : List Nat} {z : Nat} :
   | cons x xs ih =>
     change (∃ t, insertMin x (minimum? xs) = some t ∧ t < z) ↔ _
     cases h : minimum? xs with
-    | none => simp [h] at ih; simp [insertMin, List.mem_cons]; grind
+    | none =>
+      have hn : ¬ ∃ b ∈ xs, b < z := by simpa [h] using ih
+      simp [insertMin,exists_lt_cons,hn]
     | some t =>
-      simp [h] at ih
+      have ht : t < z ↔ ∃ b ∈ xs, b < z := by simpa [h] using ih
       have hm : min x t < z ↔ x < z ∨ t < z := by omega
-      simp [insertMin, List.mem_cons, hm]
-      grind
+      simp [insertMin,exists_lt_cons,hm,ht]
 
 def witness (s : Monitor) (a : Nat) : Option Nat :=
   minimum? ((s.pairs.filter (fun p => p.1 == a)).map Prod.snd)

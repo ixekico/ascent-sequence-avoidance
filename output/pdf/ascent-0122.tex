@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1in,top=.86in,bottom=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A continued fraction for 0122-avoiding ascent sequences}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\asc}{\operatorname{asc}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE A continued fraction for \(0122\)-avoiding ascent sequences\par}
+\vspace{.7\baselineskip}
+6 December 2026
+\end{center}
+\begin{abstract}
+We give a scalar continued fraction for the ordinary generating function of
+the \(0122\)-avoiding ascent sequences. Its diagonal terms are
+\((1-x)^j-2x\), and its partial numerators are \(x^2(1-(1-x)^j)\).
+At depth \(N\) the first discrepancy in the counting series occurs in
+degree \(3N+2\) and equals \(N!\). The derivation reduces the generating
+tree to a tridiagonal system by a change of variable in its rank enumerator.
+\end{abstract}
+
+\section{The fraction}
+An ascent sequence is a word on nonnegative integers starting at zero,
+with each successive letter at most one plus the number of preceding
+adjacent strict rises. An occurrence of \(0122\) consists of four entries
+\(a,b,c,c\) at increasing positions with \(a<b<c\).
+Let \(a_n\) count length-\(n\) avoiders, with \(a_0=1\), and let
+\(H(x)=\sum_{n\ge0}a_nx^n\).
+
+T. Mansour~\cite[Section~3]{Mansour} gave generating-tree rules for this
+class and left the extraction of an explicit generating function from the
+system unresolved. R. Mansour and A. Sh. Shabani~\cite[Theorem~4.2]{MS}
+expressed the answer in terms of an auxiliary function satisfying a
+functional equation and computed the first coefficients. The following
+expression determines \(H\) directly in \(\mathbb Z[[x]]\).
+
+\begin{theorem}\label{thm:cf}
+Put \(q=1-x\), \(D_j=q^j-2x\), and \(\lambda_j=x^2(1-q^j)\) for \(j\ge1\).
+Then
+\[
+ H(x)=\frac1q+\frac{x^2}{q}\,
+ \cfrac{1}{D_1-\cfrac{\lambda_1}{D_2-
+                  \cfrac{\lambda_2}{D_3-\ddots}}}.
+\]
+Let \(H_N\) end with denominator \(D_N\), and set \(H_0=1/q\). For every
+\(N\ge0\),
+\[
+               H(x)-H_N(x)=N!\,x^{3N+2}+O(x^{3N+3}).
+\]
+Here \(O(x^k)\) denotes divisibility by \(x^k\) in the formal power-series
+ring.
+\end{theorem}
+
+For example \(H_1=q^{-1}+x^2/(q(1-3x))\). It gives the correct counts
+\(1,1,2,5,14\) in degrees zero through four, and undercounts by one in
+degree five. Each further denominator supplies three further degrees.
+
+\section{Counting by the rank of the last letter}
+The first positive letter must be \(1\). Thus the first appearance of any
+letter \(c\ge2\) already has \(0,1\) before it. Avoidance of \(0122\) is
+equivalent to every letter at least two appearing at most once. Call these
+letters high. After a prefix, let \(m\) be the number of unused high
+letters at or below the current ascent bound.
+
+Write \(z_m\) for the generating function of continuations after a zero,
+counting the empty continuation once. After a positive letter, let \(i\)
+be the number of available high letters below it, and write \(p_{m,i}\).
+Set \(u_m=p_{m,0}\) for \(m\ge1\). Once the first \(1\) has appeared,
+\(m\ge1\) and \(0\le i<m\) in a positive state. In fact at least one
+available high letter exceeds the last letter, because the largest letter
+in any prefix is at most its ascent count.
+
+Suppose a high choice has rank \(r\), numbered from zero in the increasing
+list of available high letters. After a positive letter, \(r<i\) means a
+descent. The chosen letter is removed, and the state becomes \(p_{m-1,r}\).
+For \(r\ge i\) the step is a rise, which supplies a fresh largest value
+and gives \(p_{m,r}\). After a zero, all high choices are rises. Writing
+\(1\) after zero creates an additional unused high letter. These rules give
+\begin{align}
+ z_m&=1+x\left(z_m+u_{m+1}+\sum_{r=0}^{m-1}p_{m,r}\right)
+                      &&(m\ge0),\label{eq:z}\\
+ p_{m,i}&=1+x\left(z_m+u_m+\sum_{r<i}p_{m-1,r}
+                              +\sum_{i\le r<m}p_{m,r}\right)
+                      &&(m\ge1,\ 0\le i<m).\label{eq:p}
+\end{align}
+All indices in the sums are nonnegative. Every possible next letter
+occurs exactly once, even when two choices give the same successor.
+Because the initial zero is compulsory, \(H=1+xz_0\).
+
+Subtracting adjacent equations in~\eqref{eq:p} gives
+\(p_{m,i+1}=q p_{m,i}+x p_{m-1,i}\) when \(i+1<m\). Iteration yields
+\[
+          p_{m,i}=\sum_{k=0}^i\binom{i}{k}q^{i-k}x^ku_{m-k}.
+\]
+Also \(z_m=q u_m+xu_{m+1}\) for \(m\ge1\) by subtraction of
+\eqref{eq:p} at \(i=0\) from~\eqref{eq:z}. It follows that
+\begin{equation}
+ q^2u_m=1+x^2u_{m+1}+x\sum_{i=0}^{m-1}p_{m,i}.
+ \label{eq:u}
+\end{equation}
+Extend this relation to \(m=0\) by defining \(q^2u_0=1+x^2u_1\).
+Equation~\eqref{eq:z} at \(m=0\) gives \(H=q u_0=(1+x^2u_1)/q\).
+
+\section{Tridiagonal reduction}
+Define \(U(t)=\sum_{m\ge0}u_mt^m\), with coefficients in
+\(\mathbb Z[[x]]\), and put \(T(t)=qt/(1-xt)\).
+In summing~\eqref{eq:u}, the double sum simplifies to
+\[
+ x\sum_{m\ge1}t^m\sum_{i=0}^{m-1}p_{m,i}
+                  =\frac{U(t)-U(T(t))}{1-t}.
+\]
+Indeed, on putting \(s=m-k,\ h=i-k\) in the binomial formula, the
+multiplier of \(u_st^s\) on the left is
+\(x\sum_{h=0}^{s-1}q^h/(1-xt)^{h+1}\). Here we used
+\(\sum_{k\ge0}\binom{h+k}{k}(xt)^k=(1-xt)^{-h-1}\).
+The resulting finite geometric sum gives the displayed identity. All
+rearrangements are finite in each \(t\)-degree.
+
+Now sum~\eqref{eq:u} and multiply through by \(t(1-t)\). This gives
+\[
+ tU(T(t))=t-x^2(1-t)u_0+(x+qt)^2U(t).
+\]
+The substitution \(t=r/(1+r)\) conjugates \(T\) to multiplication by
+\(q\) in the \(r\)-coordinate. With
+\(V(r)=U(r/(1+r))=\sum_{j\ge0}v_jr^j\), we obtain
+\begin{equation}
+ r(1+r)V(qr)=r(1+r)-x^2(1+r)u_0+(x+r)^2V(r).
+ \label{eq:kernel}
+\end{equation}
+In particular \(v_0=u_0\) and \(v_1=u_1\). Comparison at \(r^{j+1}\)
+for \(j\ge1\) gives
+\begin{equation}
+     D_jv_j=x^2v_{j+1}+(1-q^{j-1})v_{j-1}+\mathbf1_{j=1}.
+ \label{eq:tri}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cf}]
+For fixed \(N\ge1\) set \(C_{N+1}^{[N]}=0\) and, in decreasing order, set
+\[
+ C_j^{[N]}=(D_j-\lambda_j C_{j+1}^{[N]})^{-1}\qquad (1\le j\le N).
+\]
+Each inverse has constant coefficient one. Eliminating \(v_N,v_{N-1},
+\ldots,v_2\) from~\eqref{eq:tri}, retaining \(v_{N+1}\) as a boundary
+term, gives
+\[
+            v_1=C_1^{[N]}+x^{2N}
+                    \left(\prod_{j=1}^N C_j^{[N]}\right)v_{N+1}.
+\]
+Indeed each substitution contributes a factor \(x^2 C_j^{[N]}\) to
+the boundary term and replaces the preceding diagonal by
+\(D_{j-1}-\lambda_{j-1}C_j^{[N]}\). Since \(v_{N+1}\in\mathbb Z[[x]]\),
+we have \(v_1=\lim_N C_1^{[N]}\) coefficientwise. Substitution in \(H\)
+proves the continued fraction.
+
+For every fixed \(j\), the same coefficientwise limit \(C_j\) exists.
+Changing the next tail changes \((D_j-\lambda_j\,\mathrm{tail})^{-1}\)
+by the difference of the tails multiplied by \(\lambda_j\) and by the
+two inverses. Each such step adds at least three to the order because
+\(\lambda_j=jx^3+O(x^4)\). In comparing the infinite fraction with
+depth \(N\), the initial tail difference at \(N+1\) has constant term
+one. All the inverse factors also have constant term one. The first
+term of \(C_1-C_1^{[N]}\) is consequently \(N!x^{3N}\). Multiplication
+by \(x^2/q\) gives the claimed error, including the depth-zero case.
+\end{proof}
+
+\section{Numerical checks}
+\begin{center}
+\begin{tabular}{r@{\qquad}r@{\qquad\qquad}r@{\qquad}r}
+\toprule
+\(n\)&\(a_n\)&\(n\)&\(a_n\)\\
+\midrule
+ 8&\(1\,536\)&13&\(1\,374\,652\)\\
+10&\(20\,948\)&16&\(118\,103\,378\)\\
+11&\(81\,755\)&20&\(63\,748\,142\,109\)\\
+12&\(329\,984\)&24&\(48\,607\,528\,568\,200\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The companion program \texttt{verify\_0122.py} expands the fraction with
+integer arithmetic. Its coefficients agree with a forward count using
+\eqref{eq:z}--\eqref{eq:p} through \(n=80\), with literal four-index
+enumeration through \(n=13\), and with all ten positive-length values
+printed in~\cite{MS}. The first omitted coefficient was also checked at
+each depth from zero through 26.
+
+The companion Lean 4 project also proves Theorem~\ref{thm:cf} for every
+depth. It starts from literal four-position avoidance, proves that the
+rank recurrence counts the same words, and uses forward differences to
+derive~\eqref{eq:tri}. The declarations \texttt{coefficient\_agreement}
+and \texttt{first\_error} in \texttt{AscentAvoidance.Series} give the
+coefficientwise identity and its sharp error.
+\href{https://github.com/ixekico/ascent-sequence-avoidance}
+{Lean source and build instructions}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Mansour} T. Mansour. 0132-avoiding ascent sequences.
+\emph{Symmetry} 18(7) (2026), 1174.
+\href{https://doi.org/10.3390/sym18071174}{doi:10.3390/sym18071174}.
+\bibitem{MS} R. Mansour and A. Sh. Shabani.
+Three families of pattern-avoiding ascent sequences and generating trees.
+\emph{The Art of Discrete and Applied Mathematics}.
+\href{https://doi.org/10.26493/2590-9770.1952.f7b}{doi:10.26493/2590-9770.1952.f7b}.
+\end{thebibliography}
+\end{document}
