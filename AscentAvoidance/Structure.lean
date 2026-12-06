@@ -8,7 +8,7 @@ theorem forbidden_mono {mode : Mode} {u v : List Nat} (h : u.Sublist v) :
   rintro ⟨a,b,c,z,hab,hbc,he,hs⟩
   exact ⟨a,b,c,z,hab,hbc,he,hs.trans h⟩
 
-private theorem skip_prefix {a : Nat} {p v : List Nat} (u : List Nat) (ha : a ∉ u) :
+theorem skip_prefix {a : Nat} {p v : List Nat} (u : List Nat) (ha : a ∉ u) :
     (a :: p).Sublist (u ++ v) ↔ (a :: p).Sublist v := by
   induction u with
   | nil => simp
@@ -17,7 +17,7 @@ private theorem skip_prefix {a : Nat} {p v : List Nat} (u : List Nat) (ha : a �
     rw [List.cons_append,sublist_cons_cases,ih ha.2]
     simp [ha.1]
 
-private theorem skip_suffix {a : Nat} {p u : List Nat} (v : List Nat) (ha : a ∉ v) :
+theorem skip_suffix {a : Nat} {p u : List Nat} (v : List Nat) (ha : a ∉ v) :
     (p ++ [a]).Sublist (u ++ v) ↔ (p ++ [a]).Sublist u := by
   rw [← List.reverse_sublist]
   simp only [List.reverse_append]

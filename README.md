@@ -18,10 +18,13 @@ Both Lean projects pin Lean 4.19.0. The root project uses its standard library. 
 | --- | --- |
 | All four classes | Literal ordered-subsequence definitions, soundness, completeness and absence of duplicates for the reference enumeration at every length. [Patterns](AscentAvoidance/Patterns.lean) · [Counting](AscentAvoidance/Counting.lean) |
 | 0120 and 0121 | The minimum-witness update for 0120, the positive-triple characterization for 0121, both directions of the binary-prefix decomposition, the bound of two repeats per nonrise, and the cover of available used letters by the last two positions of each increasing run. [Monitor](AscentAvoidance/Monitor.lean) · [Structure](AscentAvoidance/Structure.lean) |
+| 0120 generating function and poles | The finite transfer formula for every nonrise count, the integer numerator with value one at one, and the exact degree and leading coefficient of the eventual polynomial. The proof identifies the unique reduced path attaining the triangular pole order. [Transfer formula](series/AscentSeries/FirstMatrix.lean) · [Equality case](series/AscentSeries/Extremal.lean) · [Exact pole theorem](series/AscentSeries/ExactPole.lean) |
+| 0121 record blocks | A bijective insertion enumeration, its differential identity and the zero-decoration identity for each positive length. [Bare blocks](series/AscentSeries/BlockSeries.lean) · [Decorations](series/AscentSeries/ZeroGaps.lean) |
+| Growth in the first two papers | The two logarithmic terms with an $O(n)$ remainder for all three literal counting sequences. The lower bound uses independently permuted columns of rectangular blocks. The upper bound encodes new labels by increasing ranks and cross-block repeats by binary trees. [Lower bound](series/AscentSeries/GrowthLower.lean) · [Coding bound](series/AscentSeries/CodingBound.lean) · [Asymptotic theorem](series/AscentSeries/LogGrowth.lean) |
 | 0122 | Equivalence of the compact rank recurrence and the exact number of words satisfying the literal definition. [HighRank](AscentAvoidance/HighRank.lean) |
 | 0122 continued fraction | The rank generating series, reduction by finite differences to a tridiagonal recurrence, and the main theorem for every truncation depth. The depth-$N$ fraction agrees through degree $3N+1$ and undercounts by $N!$ at degree $3N+2$. [Rank series](series/AscentSeries/RankSeries.lean) · [Continued fraction and error](series/AscentSeries/Fraction.lean) |
 
-For the first two papers the generating-function identities, pole orders, logarithmic growth and non-D-finiteness have manuscript proofs. The formalization of those two papers covers the combinatorial results listed above. For the third paper, the kernel-checked chain runs from the literal counting problem through the continued fraction and its first omitted coefficient.
+The full record-matrix identities (4) and (5) in the first paper, and the non-D-finiteness implications in both papers, have manuscript proofs. For the third paper, the kernel-checked chain runs from the literal counting problem through the continued fraction and its first omitted coefficient.
 
 From the repository root, run
 
@@ -32,11 +35,11 @@ python -B output/pdf/verify_0120.py --through 24 --brute-through 13 --reverse-th
 python -B output/pdf/verify_0122.py --through 80 --brute-through 13
 ```
 
-To check the 0122 series proof as well, run
+To check the generating functions and growth estimates, run
 
 ~~~sh
 cd series
-lake exe cache get Mathlib.RingTheory.PowerSeries.Inverse Mathlib.Tactic.Ring Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum
+lake exe cache get Mathlib.RingTheory.Polynomial.HilbertPoly Mathlib.RingTheory.PowerSeries.Derivative Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics Mathlib.Data.Nat.Choose.Bounds Mathlib.Tactic.Positivity Mathlib.Tactic.FieldSimp Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum
 lake build
 lake env lean Audit.lean
 ~~~

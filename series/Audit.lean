@@ -11,3 +11,9 @@ import AscentSeries
 #print axioms AscentAvoidance.Series.exact_error
 #print axioms AscentAvoidance.Series.coefficient_agreement
 #print axioms AscentAvoidance.Series.first_error
+#print axioms AscentAvoidance.Blocks.B_step
+#print axioms AscentAvoidance.Blocks.decorated_blocks
+#print axioms AscentAvoidance.FirstRank.slice_matrix
+#print axioms AscentAvoidance.FirstRank.sum_slice
+#print axioms AscentAvoidance.FirstRank.exact_pole
+#print axioms AscentAvoidance.Growth.log_growth
